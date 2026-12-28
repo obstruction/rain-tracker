@@ -121,6 +121,12 @@ input[type=checkbox]{appearance:none;width:22px;height:22px;margin:0;flex:none;b
 :root{--lace:none}:root[data-theme=dark]{--lace:url(#lace)}@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--lace:url(#lace)}}
 img[alt^=Rain]{filter:var(--lace)}.lacef{position:absolute}
 /*bar*/.vbar{background:var(--page);border-bottom:2px solid var(--rule);padding:0 20px;text-align:right}.md{margin-left:18px;font:400 15px/1.5 'IBM Plex Sans',Verdana,sans-serif}.vbar select{font:inherit;color:var(--ink);background:var(--page);border:1px solid var(--edge);border-radius:0;min-height:28px;padding:1px 4px;margin:3px 0 3px 4px}.vbar .lnk{min-height:32px;padding:4px 0;font:400 15px/1.5 'IBM Plex Sans',Verdana,sans-serif}/*/bar*/
+
+:root{--bar:light-dark(#edf3e7,#20292a);--row:var(--line)}
+.w tbody tr:nth-child(even),.due .r:nth-of-type(even){background:var(--bar)}
+.w tbody th,.w tbody td,.due .r{border-bottom-color:var(--row)}
+.un li:nth-child(even of :not([hidden])){background:var(--bar)}.un li{border-bottom-color:var(--row)}
+@media(prefers-contrast:more),(forced-colors:active){:root{--bar:transparent;--row:var(--edge)}}
 </style><!--simple--><style id="plain" media="not all">
 :root{color-scheme:light dark;--ink:light-dark(#000,#fff);--page:light-dark(#fff,#000);--teal:light-dark(#00408a,#a9d2ff);--line:light-dark(#767676,#9a9a9a);--red:light-dark(#9c0006,#ffb3b3)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -177,7 +183,7 @@ set(on);document.addEventListener('DOMContentLoaded',()=>{set(on);const m=docume
 </div>
 </main></div>
 <p id="sv" class="sv" role="status" hidden></p>
-<div class="wood"></div>
+<div class="wood"></div><style>.cr{flex:none;background:var(--page);color:var(--ink);text-align:center;font-size:14px;line-height:1.5;padding:8px 16px}.cr p{margin:0;max-width:none}.cr a{display:inline-block;padding:4px 0;color:var(--teal);text-underline-offset:3px}.cr .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}</style><footer class="cr"><p>Built with Claude.ai. <a href="https://docs.google.com/document/d/16BIeupCOaEsjC7zzd_qOYxYtdqiZFJzT401dexgjeEY/edit?tab=t.0#heading=h.ul1ap2wauysv" target="_blank" rel="noopener">Anna's AI manifesto<span class="vh"> (opens in a new tab)</span></a></p></footer>
 <script>(async()=>{
 const $=i=>document.getElementById(i);
 const call=async(action,a)=>{const stop=new AbortController(),t=setTimeout(()=>stop.abort(),45000);try{return await(await fetch('https://script.google.com/macros/s/AKfycbyoao118fk0Y3TKh3-lbxHykU722PJ55bEZqvrALYyg1LwfYj6dZDvpLC-my_KdRNvzKA/exec',{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',signal:stop.signal,headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action,a})})).json()}finally{clearTimeout(t)}};
