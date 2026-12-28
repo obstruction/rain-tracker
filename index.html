@@ -187,7 +187,7 @@ const news=call('page').then(r=>{if(!r.ok)throw 0;try{localStorage.setItem(SET,J
 const once=()=>{try{if(sessionStorage.getItem('reloaded'))return false;sessionStorage.setItem('reloaded','1');return true}catch(e){return false}}; // never reload twice in one visit
 let CFG=old&&{...old};if(old)news.then(c=>{s.wk=c.week;if(JSON.stringify({...c,week:0})!==JSON.stringify({...old,week:0})&&!$('pick').hidden&&once())location.reload()}).catch(()=>{});
 else{$('ask').textContent='One moment…';try{CFG=await news;$('ask').textContent=ask}catch(e){$('ask').textContent="The tracker didn't open. Check your internet connection, then reload this page.";return}}
-if(CFG.email)CFG.contact='contact/';
+if(CFG.email)CFG.contact='contact/#tracker';
 const TEACHER=CFG.teacher,K=CFG.classes,L=CFG.links,P='Participation',Q='Why use a grading agreement?',T=['First draft','Peer response','Revised draft'];
 function gradeCalc(k, d, wk) {
   const G = [['E', 0], ['D', 9], ['C-', 13], ['C', 15], ['C+', 17], ['B-', 19], ['B', 21], ['B+', 24], ['A-', 27], ['A', 30]];
