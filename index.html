@@ -184,7 +184,8 @@ const call=async(action,a)=>{const stop=new AbortController(),t=setTimeout(()=>s
 // Class names and links come from the teacher's settings. The last copy is kept, so the page opens at once next time and catches up behind it.
 const SET='page-settings',old=(()=>{try{return JSON.parse(localStorage.getItem(SET))}catch(e){return null}})(),ask=$('ask').textContent;
 const news=call('page').then(r=>{if(!r.ok)throw 0;try{localStorage.setItem(SET,JSON.stringify(r.cfg))}catch(e){}return r.cfg});
-let CFG=old;if(old)news.then(c=>{s.wk=c.week;if(JSON.stringify({...c,week:0})!==JSON.stringify({...old,week:0})&&!$('pick').hidden)location.reload()}).catch(()=>{});
+const once=()=>{try{if(sessionStorage.getItem('reloaded'))return false;sessionStorage.setItem('reloaded','1');return true}catch(e){return false}}; // never reload twice in one visit
+let CFG=old&&{...old};if(old)news.then(c=>{s.wk=c.week;if(JSON.stringify({...c,week:0})!==JSON.stringify({...old,week:0})&&!$('pick').hidden&&once())location.reload()}).catch(()=>{});
 else{$('ask').textContent='One moment…';try{CFG=await news;$('ask').textContent=ask}catch(e){$('ask').textContent="The tracker didn't open. Check your internet connection, then reload this page.";return}}
 if(CFG.email)CFG.contact='contact/';
 const TEACHER=CFG.teacher,K=CFG.classes,L=CFG.links,P='Participation',Q='Why use a grading agreement?',T=['First draft','Peer response','Revised draft'];
